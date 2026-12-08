@@ -122,7 +122,7 @@ function applyAggregationOperation(data: NestedArray, operation: string): Nested
 }
 
 // データを再帰的にJSX要素に変換する
-function generateVisualElement(data: string | string[] | NestedArray): JSX.Element {
+function generateVisualElement(data: string | string[] | NestedArray): React.JSX.Element {
   if (Array.isArray(data)) {
     return (
       <Container disableContentPaddings>
