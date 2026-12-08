@@ -1,5 +1,5 @@
 import {useSelector} from "react-redux";
-import {useEffect, useState} from "react";
+import {useMemo} from "react";
 import { KeyValuePairs,  Steps} from "@cloudscape-design/components";
 import { StoreState } from "../../store/types";
 
@@ -17,20 +17,18 @@ interface CustomExpansion {
 
 function Expansions () {
     const expansionsFromState = useSelector((state: StoreState) => state.typedStructure.expansions);
-    const [expansions, setExpansions] = useState<CustomExpansion[]>([]);
-
-    useEffect(() => {
-        if (expansionsFromState) {
-            const updatedExpansions = expansionsFromState.map(expansion => ({
-                target: expansion.target,
-                steps: [{ waitTimeSeconds: 0, value: null } as CustomStep, 
-                       ...expansion.steps.map(step => ({ 
-                           waitTimeSeconds: step.waitTimeSeconds, 
-                           value: step.value 
-                       } as CustomStep))]
-            }));
-            setExpansions(updatedExpansions);
+    const expansions = useMemo<CustomExpansion[]>(() => {
+        if (!expansionsFromState) {
+            return [];
         }
+        return expansionsFromState.map(expansion => ({
+            target: expansion.target,
+            steps: [{ waitTimeSeconds: 0, value: null } as CustomStep,
+                   ...expansion.steps.map(step => ({
+                       waitTimeSeconds: step.waitTimeSeconds,
+                       value: step.value
+                   } as CustomStep))]
+        }));
     }, [expansionsFromState]);
 
     return (

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Edge} from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import IconNode from "../../components/flow/IconNode.tsx";
@@ -31,6 +31,14 @@ const BatchDistanceGraph: React.FC<BatchDistanceGraphProps> = ({ batchDistance }
         return attribute ? attribute.type : "";
     });
 
+    const nodeCount = 7; // Change this value to adjust the number of nodes
+
+    // Sample values are random, so generate them once per mount instead of on every render.
+    const [samples] = useState(() => ({
+        base: Math.floor(Math.random() * 100),
+        offsets: Array.from({ length: nodeCount }, () => Math.floor(Math.random() * 100)),
+    }));
+
     if (!batchDistance) {
         return <div>No batch distance rule found</div>;
     }
@@ -43,18 +51,17 @@ const BatchDistanceGraph: React.FC<BatchDistanceGraphProps> = ({ batchDistance }
         IconNode: IconNode,
     };
 
-    const nodeCount = 7; // Change this value to adjust the number of nodes
     const radius = 100;
     const centerX = 110;
     const centerY = 120;
-    const randomBase = Math.floor(Math.random() * 100);
+    const randomBase = samples.base;
 
     const initialNodes = Array.from({ length: nodeCount }, (_, i) => {
         const angle = (i / nodeCount) * 2 * Math.PI;
         const x = centerX + radius * Math.cos(angle);
         const y = centerY + radius * Math.sin(angle);
         const maxDist = batchDistance.maxDistance !== undefined ? batchDistance.maxDistance : 100;
-        const r = Math.floor(Math.random() * 100) % maxDist;
+        const r = samples.offsets[i] % maxDist;
         const v = randomBase + r;
         const badgelabel =  (badgeattributeType == "number")? batchDistance.batchAttribute + " : " + v.toString()  : batchDistance.batchAttribute + " : " + "foo";
 

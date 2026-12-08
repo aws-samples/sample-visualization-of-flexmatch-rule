@@ -1,6 +1,6 @@
 import {Icon, PieChart} from "@cloudscape-design/components";
 import {useSelector} from "react-redux";
-import {useEffect, useState} from "react";
+import {useMemo} from "react";
 import { StoreState } from "../../store/types";
 import { Team } from "../../utils/definitions";
 
@@ -13,9 +13,7 @@ interface decomposedTeam {
 
 function Teams() {
     const teams: Team[] = useSelector((state: StoreState) => state.typedStructure.teams );
-    const [decomposedTeams, setDecomposedTeams] = useState<decomposedTeam[]>([]);
-
-    useEffect(() => {
+    const decomposedTeams = useMemo<decomposedTeam[]>(() => {
         function decomposeTeams(teams: Team[]): decomposedTeam[] {
             const result: decomposedTeam[] = [];
             if (!teams) {
@@ -34,7 +32,7 @@ function Teams() {
             return result;
         }
 
-        setDecomposedTeams(decomposeTeams(teams));
+        return decomposeTeams(teams);
     }, [teams]);
 
 
