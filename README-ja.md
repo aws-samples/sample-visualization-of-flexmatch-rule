@@ -1,4 +1,7 @@
 # FlexMatch Rule Visualizer: Amazon GameLift FlexMatchのマッチメイキングルールを可視化するツール
+
+> [!TIP]
+> **▶ 今すぐ試す: [FlexMatch Rule Visualizer](https://aws-samples.github.io/sample-visualization-of-flexmatch-rule/)**。インストール不要で、ブラウザで動きます。
 このアプリは Amazon GameLift FlexMatch のマッチメイキングルール作成のプロセスを簡素化し、エンジニアだけでなく、デザイナー、プロデューサーの開発を加速させるたのツールです。
 
 ![スクリーンショット](./assets/screenshot.png "スクリーンショット")
