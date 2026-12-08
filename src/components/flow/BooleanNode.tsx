@@ -1,5 +1,5 @@
 import {Handle, Position} from "@xyflow/react";
-import {FC, memo} from "react";
+import {FC, JSX, memo} from "react";
 import './IconNodeCenter.css';
 import * as awsui from "@cloudscape-design/design-tokens";
 
