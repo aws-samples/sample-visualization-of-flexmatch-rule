@@ -22,6 +22,9 @@
 
 2. ブラウザで `http://localhost:5173` を開きます（ポート番号は異なる場合があります）。
 
+## テスト
+`npm test` を実行します。`src/test/fixtures/official-examples` にある FlexMatch 公式のルールセット例がすべて表示されることを確かめます。
+
 ## セキュリティ
 詳細については[CONTRIBUTING](./CONTRIBUTING.md)を参照してください。
 

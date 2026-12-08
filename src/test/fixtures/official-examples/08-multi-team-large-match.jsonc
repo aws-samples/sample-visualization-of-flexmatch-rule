@@ -1,0 +1,40 @@
+{
+    "name": "monster-hunters",
+    "ruleLanguageVersion": "1.0",
+    "playerAttributes": [{
+        "name": "monster-kills",
+        "type": "number",
+        "default": 5
+    }],
+    "algorithm": {
+        "balancedAttribute": "monster-kills",
+        "strategy": "balanced",
+        "batchingPreference": "fastestRegion"
+    },
+    "teams": [{
+        "name": "Monsters",
+        "maxPlayers": 5,
+        "minPlayers": 5
+    }, {
+        "name": "Hunters",
+        "maxPlayers": 15,
+        "minPlayers": 12,
+        "quantity": 10
+    }],
+    "rules": [{
+        "name": "latency-catchall",
+        "description": "Sets maximum acceptable latency",
+        "type": "latency",
+        "maxLatency": 150
+    }],
+    "expansions": [{
+        "target": "teams[Hunters].minPlayers",
+        "steps": [{
+            "waitTimeSeconds": 15,
+            "value": 10
+        }, {
+            "waitTimeSeconds": 20,
+            "value": 8
+        }]
+    }]
+}
