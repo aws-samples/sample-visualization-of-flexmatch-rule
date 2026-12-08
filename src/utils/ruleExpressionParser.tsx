@@ -19,8 +19,10 @@ export type PropertyOperation =
     | "min" 
     | "max" 
     | "avg" 
+    | "median"
     | "sum" 
     | "count"
+    | "stddev"
     | "set_intersection";
 
 
@@ -86,8 +88,10 @@ function getOperationResultType(operation: PropertyOperation): DataType {
         case "min":
         case "max":
         case "avg":
+        case "median":
         case "sum":
         case "count":
+        case "stddev":
             return "num";
         case "set_intersection":
             return ["string", "string", "string"];

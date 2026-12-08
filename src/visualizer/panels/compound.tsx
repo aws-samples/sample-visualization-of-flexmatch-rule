@@ -3,6 +3,7 @@ import BooleanNode from "../../components/flow/BooleanNode.tsx";
 import { Edge, MarkerType, Node } from '@xyflow/react';
 import { Icon, SpaceBetween } from '@cloudscape-design/components';
 import ReactFlowCanvas from "../../components/flow/ReactFlowCanvas.tsx";
+import { CompoundTreeNode, parseCompoundStatement } from "../../utils/compoundStatementParser.tsx";
 
 
 interface CompoundRule {
@@ -15,76 +16,10 @@ interface CompoundRuleProps {
     CompoundRule: CompoundRule;
 }
 
-interface TreeNode {
-    left?: TreeNode;
-    right?: TreeNode;
-    value: string;
-    depth: number;
-    depth_idx: number;
-    id: string;
-}
-
-
-
-
-// let depth_idx:number[] =  [];
-function parseStatement(statement: string, depth: number, depth_idx: number[]): TreeNode {
-    const andRegExp = /^\s*and\((.*\(.*\)|\w*)\s*,\s*(.*\(.*\)|\w*)\)\s*$/;
-    const orRegExp = /^\s*or\((.*\(.*\)|\w*)\s*,\s*(.*\(.*\)|\w*)\)\s*$/;
-    const xorRegExp = /^\s*xor\((.*\(.*\)|\w*)\s*,\s*(.*\(.*\)|\w*)\)\s*$/;
-    const notRegExp = /^\s*not\((.*\(.*\)|\w*)\s*,\s*(.*\(.*\)|\w*)\)\s*$/;
-
-    if (depth >= depth_idx.length) {
-        depth_idx.push(0);
-    }
-
-    const match = statement.match(andRegExp) || statement.match(orRegExp) || statement.match(xorRegExp) || statement.match(notRegExp);
-    if (match) {
-        const dpt = depth_idx[depth];
-        depth_idx[depth]++;
-
-        // console.log(match[0])
-        let value;
-        if (match[0].startsWith('and(')) {
-            value = 'and';
-        } else if (match[0].startsWith('or(')) {
-            value = 'or';
-        } else if (match[0].startsWith('xor(')) {
-            value = 'xor';
-        } else if (match[0].startsWith('not(')) {
-            value = 'not';
-        } else {
-            value = 'undefined';
-        }
-
-        return {
-            value: value,
-            left: parseStatement(match[1], depth + 1, depth_idx),
-            right: parseStatement(match[2], depth + 1, depth_idx),
-            depth: depth,
-            depth_idx: dpt,
-            id: Math.random().toString(36),
-        };
-    }
-
-    const dpt = depth_idx[depth];
-    depth_idx[depth]++;
-    return {
-        value: statement,
-        depth: depth,
-        depth_idx: dpt,
-        id: Math.random().toString(36),
-    };
-
-
-}
-
-
-
 function traverseRuleTreeFromRoot(
-    node: TreeNode,
+    node: CompoundTreeNode,
     nodes: Node[],
-    onNodeVisit: (node: TreeNode, nodes: Node[]) => void) {
+    onNodeVisit: (node: CompoundTreeNode, nodes: Node[]) => void) {
     onNodeVisit(node, nodes);
 
     if (node.left) {
@@ -100,10 +35,7 @@ function traverseRuleTreeFromRoot(
 
 const Compound: React.FC<CompoundRuleProps> = ({ CompoundRule }) => {
 
-    const p = [0];
-
-    const ruleTree = parseStatement(
-        CompoundRule.statement, 0, p);
+    const ruleTree = parseCompoundStatement(CompoundRule.statement);
 
     const nodeTypes = { compoundNode: BooleanNode };
     const centerX = 350;
