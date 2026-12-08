@@ -1,0 +1,53 @@
+{
+    "name": "median_stddev_not",
+    "ruleLanguageVersion": "1.0",
+    "playerAttributes": [{
+        "name": "skill",
+        "type": "number",
+        "default": 10
+    }, {
+        "name": "mode",
+        "type": "string_list",
+        "default": ["casual"]
+    }],
+    "teams": [{
+        "name": "red",
+        "minPlayers": 2,
+        "maxPlayers": 4
+    }, {
+        "name": "blue",
+        "minPlayers": 2,
+        "maxPlayers": 4
+    }],
+    "rules": [{
+        "name": "MedianSkill",
+        "description": "The median skill of each team is close to the median skill of the match",
+        "type": "distance",
+        "measurements": ["median(teams[*].players.attributes[skill])"],
+        "referenceValue": "median(flatten(teams[*].players.attributes[skill]))",
+        "maxDistance": 10
+    }, {
+        "name": "SkillSpread",
+        "description": "The standard deviation of skill across the match is 20 or less",
+        "type": "comparison",
+        "measurements": ["stddev(flatten(teams[*].players.attributes[skill]))"],
+        "referenceValue": 20,
+        "operation": "<="
+    }, {
+        "name": "CasualMode",
+        "description": "All players chose casual",
+        "type": "collection",
+        "operation": "contains",
+        "measurements": ["flatten(teams[*].players.attributes[mode])"],
+        "referenceValue": "casual",
+        "minCount": 1
+    }, {
+        "name": "NotCasual",
+        "type": "compound",
+        "statement": "not(CasualMode)"
+    }, {
+        "name": "NestedNot",
+        "type": "compound",
+        "statement": "and(not(CasualMode), or(MedianSkill, SkillSpread))"
+    }]
+}
