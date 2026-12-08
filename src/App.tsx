@@ -13,6 +13,7 @@ import Visualize from './visualizer/main'
 import { useState } from "react";
 import CloudScapeEditor from "./visualizer/editor/CloudScapeEditor.tsx";
 import RepoExplanation from './components/repo/RepoExplanation';
+import { useSplitPanelTween } from './visualizer/useSplitPanelTween';
 
 const LOCALE = 'en';
 
@@ -20,6 +21,15 @@ function App() {
     const [splitPanelPreferencesState, setSplitPanelPreference]
         = useState<AppLayoutProps.SplitPanelPreferences>({ position: import.meta.env.VITE_EXAMPLE_DOC_FEATURE === 'true' ? "bottom" : "side" });
     const [splitPanelOpen, setSplitPanelOpen] = useState(!(import.meta.env.VITE_EXAMPLE_DOC_FEATURE === 'true'));
+    const splitPanelTween = useSplitPanelTween(splitPanelPreferencesState.position === "side" ? "side" : "bottom");
+
+    // When Visualize is pressed while the panel is closed, open it with an animation
+    // so that the user notices the result.
+    const openVisualizePanel = () => {
+        if (splitPanelOpen) return;
+        setSplitPanelOpen(true);
+        splitPanelTween.animateOpen();
+    };
 
     return (
         <div style={{ width: "100vw" }}>
@@ -56,11 +66,13 @@ function App() {
 
                         >
                             {import.meta.env.VITE_EXAMPLE_DOC_FEATURE === 'true' && <RepoExplanation />}
-                            <CloudScapeEditor />
+                            <CloudScapeEditor onVisualize={openVisualizePanel} />
                         </ContentLayout>
                     }
                     splitPanelOpen={splitPanelOpen}
                     splitPanelPreferences={splitPanelPreferencesState}
+                    splitPanelSize={splitPanelTween.size}
+                    onSplitPanelResize={event => splitPanelTween.onResize(event.detail.size)}
                     splitPanel={
                         <SplitPanel header="Visualize">
                             <Visualize />

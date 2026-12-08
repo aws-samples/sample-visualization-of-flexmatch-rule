@@ -13,7 +13,12 @@ import { EditorCustomHeader } from "./EditorCustomHeader.tsx";
 import { CodeEditor } from "@cloudscape-design/components";
 import { useState } from "react";
 
-function CloudScapeEditor() {
+interface CloudScapeEditorProps {
+  // Called after the editor content is parsed and sent to the visualizer.
+  onVisualize?: () => void;
+}
+
+function CloudScapeEditor({ onVisualize }: CloudScapeEditorProps) {
   // このコンポーネントのレンダリングの際に呼び出し。値の管理と、Redux ステートの更新を行う
   const {
     value,
@@ -55,7 +60,11 @@ function CloudScapeEditor() {
       header={
         <EditorCustomHeader
           value={value}
-          handleVisualizeButtonClick={validateAndUpdateReduxState}
+          handleVisualizeButtonClick={() => {
+            if (validateAndUpdateReduxState()) {
+              onVisualize?.();
+            }
+          }}
           handlePresetRuleButtonClick={() => setPresetFlexMatchModalVisible(true)}
         />
       }
