@@ -1,0 +1,40 @@
+{
+    "name": "free-for-all",
+    "ruleLanguageVersion": "1.0",
+    "playerAttributes": [{
+        "name": "skill",
+        "type": "number"
+    }],
+    "algorithm": {
+        "balancedAttribute": "skill",
+        "strategy": "balanced",
+        "batchingPreference": "largestPopulation"
+    },
+    "teams": [{
+        "name": "Marauders",
+        "maxPlayers": 200,
+        "minPlayers": 175
+    }],
+    "rules": [{
+        "name": "low-latency",
+        "description": "Sets maximum acceptable latency",
+        "type": "latency",
+        "maxLatency": 150
+    }],
+    "expansions": [{
+        "target": "rules[low-latency].maxLatency",
+        "steps": [{
+            "waitTimeSeconds": 12,
+            "value": 200
+        }]
+    }, {
+        "target": "teams[Marauders].minPlayers",
+        "steps": [{
+            "waitTimeSeconds": 10,
+            "value": 150
+        }, {
+            "waitTimeSeconds": 15,
+            "value": 100
+        }]
+    }]
+}

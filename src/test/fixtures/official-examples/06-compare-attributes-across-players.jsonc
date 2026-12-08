@@ -1,0 +1,44 @@
+{
+    "name": "",
+    "ruleLanguageVersion": "1.0",
+
+    "playerAttributes": [{
+        "name": "gameMode",
+        "type": "string",
+        "default": "turn-based"
+    }, {
+        "name": "gameMap",
+        "type": "number",
+        "default": 1
+    }, {
+        "name": "character",
+        "type": "number"
+    }],
+
+    "teams": [{
+        "name": "player",
+        "minPlayers": 1,
+        "maxPlayers": 1,
+        "quantity": 2
+    }],
+
+    "rules": [{
+        "name": "SameGameMode",
+        "description": "Only match players when they choose the same game type",
+        "type": "comparison",
+        "operation": "=",
+        "measurements": ["flatten(teams[*].players.attributes[gameMode])"]
+    }, {
+        "name": "SameGameMap",
+        "description": "Only match players when they're in the same map",
+        "type": "comparison",
+        "operation": "=",
+        "measurements": ["flatten(teams[*].players.attributes[gameMap])"]
+    }, {
+        "name": "DifferentCharacter",
+        "description": "Only match players when they're using different characters",
+        "type": "comparison",
+        "operation": "!=",
+        "measurements": ["flatten(teams[*].players.attributes[character])"]
+    }]
+}

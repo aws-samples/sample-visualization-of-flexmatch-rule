@@ -1,0 +1,67 @@
+{
+    "name": "multi_map_game",
+    "ruleLanguageVersion": "1.0",
+    "playerAttributes": [{
+        "name": "experience",
+        "type": "number",
+        "default": 50
+    }, {
+        "name": "gameMode",
+        "type": "string_list",
+        "default": [ "deathmatch", "coop" ]
+    }, {
+        "name": "mapPreference",
+        "type": "string_number_map",
+        "default": { "defaultMap": 100 }
+    }, {
+        "name": "acceptableMaps",
+        "type": "string_list",
+        "default": [ "defaultMap" ]
+    }],
+    "teams": [{
+        "name": "red",
+        "maxPlayers": 3,
+        "minPlayers": 3
+    }, {
+        "name": "blue",
+        "maxPlayers": 3,
+        "minPlayers": 3
+    }],
+    "rules": [{
+        // We placed this rule first since we want to prioritize players preferring the same map
+        "name": "MapPreference",
+        "description": "Favor grouping players that have the highest map preference aligned with the anchor's favorite",
+        // This rule is just for sorting potential matches.  We sort by the absolute value of a field.
+        "type": "absoluteSort",
+        // Highest values go first
+        "sortDirection": "descending",
+        // Sort is based on the mapPreference attribute.
+        "sortAttribute": "mapPreference",
+        // We find the key in the anchor's mapPreference attribute that has the highest value.
+        // That's the key that we use for all players when sorting.
+        "mapKey": "maxValue"
+    }, {
+        // This rule is second because any tie-breakers should be ordered by similar experience values
+        "name": "ExperienceAffinity",
+        "description": "Favor players with similar experience",
+        // This rule is just for sorting potential matches.  We sort by the distance from the anchor.
+        "type": "distanceSort",
+        // Lowest distance goes first
+        "sortDirection": "ascending",
+        "sortAttribute": "experience"
+    }, {
+        "name": "SharedMode",
+        "description": "The players must have at least one game mode in common",
+        "type": "collection",
+        "operation": "intersection",
+        "measurements": [ "flatten(teams[*].players.attributes[gameMode])"],
+        "minCount": 1
+    }, {
+        "name": "MapOverlap",
+        "description": "The players must have at least one map in common",
+        "type": "collection",
+        "operation": "intersection",
+        "measurements": [ "flatten(teams[*].players.attributes[acceptableMaps])"],
+        "minCount": 1
+    }]
+}

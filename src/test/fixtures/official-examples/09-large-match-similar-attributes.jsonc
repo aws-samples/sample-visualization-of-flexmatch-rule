@@ -1,0 +1,59 @@
+{
+    "ruleLanguageVersion": "1.0",
+    "teams": [{
+        "name": "red",
+        "minPlayers": 100,
+        "maxPlayers": 100
+    }, {
+        "name": "blue",
+        "minPlayers": 100,
+        "maxPlayers": 100
+    }],
+    "algorithm": {
+        "strategy":"balanced",
+        "balancedAttribute": "skill",
+        "batchingPreference":"fastestRegion"
+    },
+    "playerAttributes": [{
+        "name": "league",
+        "type": "number"
+    },{
+        "name": "skill",
+        "type": "number"
+    },{
+        "name": "map",
+        "type": "string"
+    },{
+        "name": "mode",
+        "type": "string"
+    }],
+    "rules": [{
+        "name": "SimilarLeague",
+        "type": "batchDistance",
+        "batchAttribute": "league",
+        "maxDistance": 2
+    }, {
+        "name": "SimilarSkill",
+        "type": "batchDistance",
+        "batchAttribute": "skill",
+        "maxDistance": 10
+    }, {
+        "name": "SameMap",
+        "type": "batchDistance",
+        "batchAttribute": "map"
+    }, {
+        "name": "SameMode",
+        "type": "batchDistance",
+        "batchAttribute": "mode"
+    }],
+    "expansions": [{
+        "target": "rules[SimilarSkill].maxDistance",
+        "steps": [{
+            "waitTimeSeconds": 10,
+            "value": 20
+        }, {
+            "waitTimeSeconds": 20,
+            "value": 40
+        }]
+    }]
+}

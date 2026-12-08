@@ -1,0 +1,58 @@
+{
+    "name": "players_vs_monster_5_vs_1",
+    "ruleLanguageVersion": "1.0",
+    "playerAttributes": [{
+        "name": "skill",
+        "type": "number",
+        "default": 10
+    },{
+        "name": "desiredSkillOfMonster",
+        "type": "number",
+        "default": 10
+    },{
+        "name": "wantsToBeMonster",
+        "type": "number",
+        "default": 0
+    }],
+    "teams": [{
+        "name": "players",
+        "maxPlayers": 5,
+        "minPlayers": 5
+    }, {
+        "name": "monster",
+        "maxPlayers": 1,
+        "minPlayers": 1 
+    }],
+    "rules": [{
+        "name": "MonsterSelection",
+        "description": "Only users that request playing as monster are assigned to the monster team",
+        "type": "comparison",
+        "measurements": ["teams[monster].players.attributes[wantsToBeMonster]"],
+        "referenceValue": 1, 
+        "operation": "="
+    },{
+        "name": "PlayerSelection",
+        "description": "Do not place people who want to be monsters in the players team",
+        "type": "comparison",
+        "measurements": ["teams[players].players.attributes[wantsToBeMonster]"],
+        "referenceValue": 0,
+        "operation": "="
+    },{
+        "name": "MonsterSkill",
+        "description": "Monsters must meet the skill requested by all players",
+        "type": "comparison",
+        "measurements": ["avg(teams[monster].players.attributes[skill])"],
+        "referenceValue": "max(teams[players].players.attributes[desiredSkillOfMonster])",
+        "operation": ">="
+    }],
+    "expansions": [{
+        "target": "teams[players].minPlayers",
+        "steps": [{
+            "waitTimeSeconds": 30,
+            "value": 4 
+        },{
+            "waitTimeSeconds": 60,
+            "value": 3 
+        }]
+    }]
+}

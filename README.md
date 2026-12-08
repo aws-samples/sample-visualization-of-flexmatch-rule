@@ -24,6 +24,9 @@ This app simplifies the process of developing matchmaking mechanisms and acceler
 
 2. Open `http://localhost:5173` in your browser (port number may vary).
 
+## Test
+Run `npm test`. It checks that every official FlexMatch rule set example in `src/test/fixtures/official-examples` renders.
+
 ## Security
 See [CONTRIBUTING](./CONTRIBUTING.md) for more information.
 
